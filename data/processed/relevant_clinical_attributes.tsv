@@ -1,0 +1,76 @@
+Clinical Column Name	Values Missing (%)	Location in Conceptual Model	Justification
+cases.lost_to_followup	39.26	attribute of Enrollment	Late or early stage patients may be disproportionately lost to follow-up, introducing potential sampling bias.
+cases.days_to_consent	1.19	NA	Consent is not biologically meaningful
+cases.consent_type	0.97	NA	Consent is not biologically meaningful
+cases.index_date	0.04	attribute of Enrollment	Other columns depend on this variable
+cases.case_id	0	attribute AND key of Enrollment	(1:1 relationship with cases.submitted_id)
+cases.disease_type	0	NA	Constant
+cases.primary_site	0	NA	Constant
+cases.submitter_id	0	attribute AND key of Enrollment	(1:1 relationship with cases.case_id)
+demographic.year_of_birth	99.96	NA	> 99% missing values
+demographic.days_to_death	84.76	NA	> 80% missing values and survival analysis is not being conducted
+demographic.country_of_residence_at_enrollment	36.66	NA	Relativey high missing values and not biologically relevant
+demographic.days_to_birth	0.97	NA	Redundant given age_at_index is cleaner
+demographic.age_is_obfuscated	0.04	attribute of Enrollment	This is a flag indicating whether demographic.age_at_index has been altered for privacy reasons. Important as a data quality flag alongside age_at_index
+demographic.age_at_index	0	attribute of Enrollment	Standard covariate in every breast cancer analysis
+demographic.demographic_id	0	NA	Demography is not an entity as it is folded into Patient
+demographic.ethnicity	0	attribute of Enrollment	Standard demographic covariate. Attribute of enrollment as Patient has no unique identifier to it
+demographic.gender	0	attribute of Enrollment	Standard demographic covariate. Attribute of enrollment as Patient has no unique identifier to it
+demographic.race	0	attribute of Enrollment	Standard demographic covariate. Attribute of enrollment as Patient has no unique identifier to it
+demographic.sex_at_birth	0	attribute of Enrollment	Standard demographic covariate. Attribute of enrollment as Patient has no unique identifier to it
+demographic.submitter_id	0	NA	Demography is not an entity as it is folded into Patient
+demographic.vital_status	0	attribute of Enrollment	A patient who died early  may have incomplete clinical records which could affect the reliability of their other variables
+diagnoses.last_known_disease_status	99.96	NA	> 99% missing values
+diagnoses.progression_or_recurrence	99.96	NA	> 99% missing values
+diagnoses.tumor_grade	99.96	NA	> 99% missing values
+diagnoses.figo_stage	99.93	NA	> 99% missing values
+diagnoses.figo_staging_edition_year	99.93	NA	> 99% missing values
+diagnoses.tumor_of_origin	94.43	NA	> 94% missing values
+diagnoses.metastasis_at_diagnosis	65.54	NA	> 65% missing values and redundant given metastasis_at_diagnosis
+diagnoses.ajcc_staging_system_edition	20.96	attribute of Diagnosis	Records which version of the AJCC rulebook was used to assign the stage
+diagnoses.method_of_diagnosis	17.51	attribute of Diagnosis	Potential technical confounder between your clinical and expression data
+diagnoses.year_of_diagnosis	10.95	attribute of Diagnosis	Potential proxy for batch effects
+diagnoses.sites_of_involvement	10.8	attribute of Diagnosis	Which anatomical sites beyond the primary tumour are involved
+diagnoses.days_to_last_follow_up	10.77	attribute of Enrollment	Late or early stage patients may be disproportionately represented, introducing potential sampling bias.
+diagnoses.icd_10_code	10.77	attribute of Diagnosis	Provides standardised machine readable disease classification and more queryable and interoperable than free text description (primary_diagnosis) alone.
+diagnoses.prior_malignancy	10.77	attribute of Diagnosis	Prior cancer treatment may alter tumour biology and confound expression profiles
+diagnoses.synchronous_malignancy	10.77	attribute of Diagnosis	Concurrent malignancy may introduce mixed expression signal. Also has direct implications for data model — patients with synchronous malignancy may have multiple Diagnosis records requiring correct one-to-many handling in schema.
+diagnoses.ajcc_pathologic_stage	10.23	attribute of Diagnosis	Primary grouping variable for research  question — defines early vs late stage  comparison groups
+diagnoses.ajcc_pathologic_m	9.41	attribute of Diagnosis	Metastasis component of staging —  retained as it provides the biological  basis for stage assignment and allows  finer grained analysis
+diagnoses.ajcc_pathologic_n	9.41	attribute of Diagnosis	Lymph node component of staging —  lymph node involvement directly  associates with expression changes  and provides granularity
+diagnoses.ajcc_pathologic_t	9.38	attribute of Diagnosis	Tumour size and extent component  of staging — primary tumour  characteristics directly relevant  to expression profile and provides  granularity
+diagnoses.laterality	8.42	attribute of Diagnosis	Potential covariate in stage vs expression analysis — bilateral cases are associated with distinct molecular profiles
+diagnoses.prior_treatment	3.61	attribute of Diagnosis	Prior cancer treatment may alter tumour biology and confound expression profiles
+diagnoses.age_at_diagnosis	3.48	attribute of Diagnosis	Standard covariate in all breast cancer  analyses
+diagnoses.days_to_diagnosis	2.6	attribute of Diagnosis	Non-zero values indicate data quality issues or edge cases worth flagging as a data quality indicator
+diagnoses.diagnosis_is_primary_disease	0.04	attribute of Diagnosis	Flags which diagnosis record represents  the primary breast cancer in patients
+diagnoses.classification_of_tumor	0	attribute of Diagnosis	Critical  for sample selection — expression  profiles of metastatic or recurrent  tumours reflect different biology  from primary tumours and may need  to be excluded from stage vs  expression analysi
+diagnoses.diagnosis_id	0	attribute AND key of Diagnosis	(1:1 relationship with diagnoses.submitter_id)
+diagnoses.morphology	0	attribute of Diagnosis	Morphology directly associates  with expression profile
+diagnoses.primary_diagnosis	0	attribute of Diagnosis	Human readable complement to diagnoses.morphology and diagnoses.icd_10_code
+diagnoses.site_of_resection_or_biopsy	0	attribute of Diagnosis	Tumour  location is associated with molecular subtype in breast cancer
+diagnoses.submitter_id	0	attribute AND key of Diagnosis	(1:1 relationship with diagnoses.diagnosis_id)
+diagnoses.tissue_or_organ_of_origin	0	attribute of Diagnosis	Critical for data cleaning — analysis must filter to Breast, NOS and breast subregion values to ensure expression data is linked to the correct primary diagnosis record
+project.project_id	0	NA	Constant
+treatments.regimen_or_line_of_therapy	99.87	NA	> 99% missing values and lacks direct relevance to primary research question
+treatments.course_number	95.2	NA	> 95% missing values and lacks direct relevance to primary research question
+treatments.number_of_fractions	92.03	NA	> 92% missing values and lacks direct relevance to primary research question
+treatments.number_of_cycles	84.02	NA	> 84% missing values and lacks direct relevance to primary research question
+treatments.prescribed_dose	81.37	NA	> 81% missing values and lacks direct relevance to primary research question
+treatments.prescribed_dose_units	81.37	NA	> 81% missing values and lacks direct relevance to primary research question
+treatments.clinical_trial_indicator	80.45	NA	> 80% missing values and lacks direct relevance to primary research question
+treatments.margin_status	79.22	NA	> 79% missing values and lacks direct relevance to primary research question
+treatments.route_of_administration	76.95	NA	> 76% missing values and lacks direct relevance to primary research question
+treatments.treatment_dose	76.95	NA	> 76% missing values and lacks direct relevance to primary research question
+treatments.treatment_dose_units	76.95	NA	> 76% missing values and lacks direct relevance to primary research question
+treatments.initial_disease_status	71.63	NA	> 71% missing values and lacks direct relevance to primary research question
+treatments.treatment_outcome	69.9	NA	> 69% missing values and lacks direct relevance to primary research question
+treatments.treatment_anatomic_sites	66.46	NA	> 66% missing values and treatment anatomic site is largely determined by stage itself, adding no independent information
+treatments.days_to_treatment_end	56.23	NA	Redundant given treatment.days_to_treatment_start
+treatments.therapeutic_agents	55.85	attribute of Treatment	Specific agents have  known effects on tumour biology and gene expression, particularly neoadjuvant  chemotherapy agents
+treatments.days_to_treatment_start	46.42	attribute of Treatment	The timing of treatment onset relative to the index date identifies cases where systemic treatment preceded tumour sample collection
+treatments.treatment_intent_type	36.72	attribute of Treatment	Treatment intent directly classifies whether treatment was administered in the neoadjuvant setting — prior to surgical resection and therefore prior to tumour sample collection
+treatments.submitter_id	0.65	attribute AND key of Treatment	(1:1 relationship with treatments.treatment_id)
+treatments.treatment_id	0.65	attribute AND key of Treatment	(1:1 relationship with treatments.submitter_id)
+treatments.treatment_or_therapy	0.65	NA	Redundant given treatment.treatment_type
+treatments.treatment_type	0.65	attribute of Treatment	Identifies the biological mechanism of any treatment received — chemotherapy, hormone therapy, and radiation have distinct effects on tumour gene expression

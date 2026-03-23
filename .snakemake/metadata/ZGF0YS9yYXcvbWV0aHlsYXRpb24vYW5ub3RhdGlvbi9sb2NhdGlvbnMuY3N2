@@ -1,0 +1,1 @@
+{"record_format_version": 6, "code": null, "rule": "download_illumina450k", "input": [], "log": [], "params": [], "shellcmd": null, "incomplete": false, "starttime": 1774289690.523376, "endtime": 1774289715.612372, "job_hash": 271800147, "conda_env": null, "software_stack_hash": "d41d8cd98f00b204e9800998ecf8427e", "container_img_url": null, "input_checksums": {}}

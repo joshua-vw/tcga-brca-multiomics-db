@@ -1,0 +1,11 @@
+name: tcga-brca-multiomics-env
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - requests
+  - snakemake=9.6.2

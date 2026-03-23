@@ -1,0 +1,111 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: Joshuas-MacBook-Pro.local
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 4
+Rules claiming more threads will be scaled down.
+Job stats:
+job                        count
+-----------------------  -------
+all                            1
+build_probe_gene_bridge        1
+download_illumina450k          1
+download_methylation           1
+download_rnaseq                1
+map_methylation                1
+map_rnaseq                     1
+process_clinical               1
+total                          8
+
+Select jobs to execute...
+Execute 3 jobs...
+[Mon Mar 23 08:44:11 2026]
+localrule download_illumina450k:
+    output: data/raw/methylation/annotation/locations.csv, data/raw/methylation/annotation/islands.csv, data/raw/methylation/annotation/other.csv
+    jobid: 5
+    reason: Missing output files: data/raw/methylation/annotation/other.csv, data/raw/methylation/annotation/locations.csv, data/raw/methylation/annotation/islands.csv
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:44:11 2026]
+localrule download_rnaseq:
+    input: data/raw/rna_seq/manifest_rnaseq.txt
+    output: data/raw/rna_seq/files/.download_complete
+    jobid: 6
+    reason: Missing output files: data/raw/rna_seq/files/.download_complete
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:44:11 2026]
+localrule map_rnaseq:
+    input: data/raw/rna_seq/manifest_rnaseq.txt
+    output: data/processed/rnaseq_mapping.tsv
+    jobid: 2
+    reason: Missing output files: data/processed/rnaseq_mapping.tsv
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:44:14 2026]
+Finished jobid: 2 (Rule: map_rnaseq)
+1 of 8 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Mon Mar 23 08:44:14 2026]
+localrule map_methylation:
+    input: data/processed/rnaseq_mapping.tsv
+    output: data/processed/methylation_mapping.tsv
+    jobid: 3
+    reason: Missing output files: data/processed/methylation_mapping.tsv; Input files updated by another job: data/processed/rnaseq_mapping.tsv
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:44:15 2026]
+Finished jobid: 3 (Rule: map_methylation)
+2 of 8 steps (25%) done
+Select jobs to execute...
+Execute 2 jobs...
+[Mon Mar 23 08:44:15 2026]
+localrule process_clinical:
+    input: data/raw/clinical/clinical.tsv, data/processed/relevant_clinical_attributes.tsv, data/processed/rnaseq_mapping.tsv, data/processed/methylation_mapping.tsv
+    output: data/processed/clinical.tsv
+    jobid: 1
+    reason: Missing output files: data/processed/clinical.tsv; Input files updated by another job: data/processed/rnaseq_mapping.tsv, data/processed/methylation_mapping.tsv
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:44:15 2026]
+localrule download_methylation:
+    input: data/processed/methylation_mapping.tsv
+    output: data/raw/methylation/files/.download_complete
+    jobid: 7
+    reason: Missing output files: data/raw/methylation/files/.download_complete; Input files updated by another job: data/processed/methylation_mapping.tsv
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:44:16 2026]
+Finished jobid: 1 (Rule: process_clinical)
+3 of 8 steps (38%) done
+[Mon Mar 23 08:44:31 2026]
+Finished jobid: 5 (Rule: download_illumina450k)
+4 of 8 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Mon Mar 23 08:44:31 2026]
+localrule build_probe_gene_bridge:
+    input: data/raw/methylation/annotation/locations.csv, data/raw/methylation/annotation/islands.csv, data/raw/methylation/annotation/other.csv
+    output: data/processed/probe_gene_bridge.tsv
+    jobid: 4
+    reason: Missing output files: data/processed/probe_gene_bridge.tsv; Input files updated by another job: data/raw/methylation/annotation/other.csv, data/raw/methylation/annotation/locations.csv, data/raw/methylation/annotation/islands.csv
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:44:33 2026]
+Finished jobid: 4 (Rule: build_probe_gene_bridge)
+5 of 8 steps (62%) done
+Touching output file data/raw/methylation/files/.download_complete.
+[Mon Mar 23 08:45:51 2026]
+Finished jobid: 7 (Rule: download_methylation)
+6 of 8 steps (75%) done
+Touching output file data/raw/rna_seq/files/.download_complete.
+[Mon Mar 23 08:45:54 2026]
+Finished jobid: 6 (Rule: download_rnaseq)
+7 of 8 steps (88%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Mon Mar 23 08:45:54 2026]
+localrule all:
+    input: data/processed/clinical.tsv, data/processed/rnaseq_mapping.tsv, data/processed/methylation_mapping.tsv, data/processed/probe_gene_bridge.tsv, data/raw/rna_seq/files/.download_complete, data/raw/methylation/files/.download_complete
+    jobid: 0
+    reason: Input files updated by another job: data/raw/rna_seq/files/.download_complete, data/processed/methylation_mapping.tsv, data/processed/clinical.tsv, data/raw/methylation/files/.download_complete, data/processed/probe_gene_bridge.tsv, data/processed/rnaseq_mapping.tsv
+    resources: tmpdir=/var/folders/pk/m8q8ct8d7_xcvympt1q_zr500000gn/T
+[Mon Mar 23 08:45:54 2026]
+Finished jobid: 0 (Rule: all)
+8 of 8 steps (100%) done
+Complete log(s): /Users/shwa/Projects/tcga-brca-multiomics-db-snakemake/.snakemake/log/2026-03-23T084410.038059.snakemake.log
